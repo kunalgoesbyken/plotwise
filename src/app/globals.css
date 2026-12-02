@@ -1,14 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme static {
   --color-background: #ffffff;
   --color-foreground: #171717;
-  --color-card: #ffffff;
-  --color-card-foreground: #171717;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #171717;
   --color-primary: #171717;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f4f4f4;
@@ -18,12 +12,15 @@
   --color-accent: #f0f0f0;
   --color-accent-foreground: #171717;
   --color-destructive: #d0242b;
+  --color-destructive-foreground: #ffffff;
   --color-border: #ebebeb;
   --color-input: #e0e0e0;
   --color-ring: #a1a1a1;
   --color-plot: #2f5bea;
   --color-road: #f0a92a;
   --color-road-foreground: #8a5a00;
+  --color-warning: var(--color-road);
+  --color-warning-foreground: var(--color-road-foreground);
   --breakpoint-xl: 80rem;
   --color-canvas: #f7f6f3;
   --color-canvas-edge: #ecebe5;
@@ -109,6 +106,14 @@
 
 :root {
   --panel-w: 24rem;
+  --stage-w: calc((100vw - var(--panel-w)) * 0.5);
+  --pad: 1rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --pad: 1.25rem;
+  }
 }
 
 @media (width >= 96rem) {
@@ -187,7 +192,7 @@ body {
 .map-label-corner {
   translate: 14px -14px;
   padding: 3px 4px;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   color: var(--color-plot);
   background: var(--color-background);
   border: 1px solid var(--color-plot);
@@ -209,7 +214,7 @@ body {
 }
 
 .maplibregl-map .maplibregl-ctrl-group {
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-foreground) 12%, transparent), 0 0 0 1px var(--color-border);
 }
 
@@ -257,7 +262,7 @@ body {
   }
 
   .maplibregl-map .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
-    max-width: calc((100vw - var(--panel-w)) * 0.5 - 3rem);
+    max-width: calc(var(--stage-w) - 3rem);
   }
 }
 
@@ -279,5 +284,11 @@ body {
   *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal {
+    animation: none;
   }
 }

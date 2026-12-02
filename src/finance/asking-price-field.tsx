@@ -74,9 +74,9 @@ export function AskingPrice({ finance, design, basisChoice = false }: AskingPric
         />
         {currency && <span className="text-xs text-muted-foreground">{currency}</span>}
         {basisChoice && (
-          <ToggleGroup type="single" variant="outline" size="sm" aria-label={t('asking.basis')} value={kind} onValueChange={choose}>
+          <ToggleGroup type="single" variant="solid" size="sm" aria-label={t('asking.basis')} value={kind} onValueChange={choose}>
             {BASIS_KINDS.map((option) => (
-              <ToggleGroupItem key={option} value={option} className="px-2 text-xs data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background">
+              <ToggleGroupItem key={option} value={option} className="px-2 text-xs">
                 {basisLabel(option, finance.region)}
               </ToggleGroupItem>
             ))}

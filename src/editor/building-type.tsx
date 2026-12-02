@@ -21,7 +21,7 @@ export function BuildingTypePicker() {
     <PanelSection title={t('building-type.title')} description={hintFor(region)}>
       <ToggleGroup
         type="single"
-        variant="outline"
+        variant="solid"
         aria-label={t('building-type.title')}
         value={draft.buildingType}
         onValueChange={(value) => isBuildingType(value) && store.dispatch({ type: 'set-building-type', buildingType: value })}
@@ -32,7 +32,7 @@ export function BuildingTypePicker() {
           <ToggleGroupItem
             key={type}
             value={type}
-            className="h-auto min-h-11 w-full whitespace-normal py-2 text-center data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background"
+            className="h-auto min-h-11 w-full whitespace-normal py-2 text-center"
           >
             {region.buildingNames[type]}
           </ToggleGroupItem>

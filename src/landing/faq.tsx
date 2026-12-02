@@ -6,7 +6,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/ui/collap
 export function FaqItem({ question, answer }: { question: string; answer: string }) {
   return (
     <Collapsible className="group/faq">
-      <CollapsibleTrigger className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-6 py-4 text-left font-medium tracking-tight">
+      <CollapsibleTrigger className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-6 py-4 text-left text-lg font-medium tracking-tight">
         {question}
         <PlusIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/faq:rotate-45" />
       </CollapsibleTrigger>

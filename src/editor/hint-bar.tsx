@@ -53,7 +53,7 @@ export function HintBar() {
         aria-live="polite"
         className="pointer-events-auto flex min-h-12 w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-foreground py-2 pr-2 pl-3.5 text-background shadow-lg shadow-foreground/20"
       >
-        <span className={`text-2xs tracking-wider uppercase ${hint.alert ? 'text-road' : 'text-background/60'}`}>
+        <span className={`text-2xs tracking-wider uppercase ${hint.alert ? 'text-warning' : 'text-background/60'}`}>
           {hint.label}
         </span>
         <p className="min-w-0 flex-1 basis-48 text-sm leading-snug text-pretty">{hint.text}</p>

@@ -9,6 +9,7 @@ import { t } from '@/text/messages'
 import { Badge } from '@/ui/badge'
 import { Button } from '@/ui/button'
 import { Disclosure } from '@/ui/disclosure'
+import { SubHeading } from '@/ui/section'
 import { AskingPrice } from './asking-price-field'
 import { hasLandValue, landValueText, missingLabels, noLandValueText, purchasePriceLabel, rangeText } from './figures'
 import { ParameterInput } from './parameter-input'
@@ -98,7 +99,7 @@ export function LandValue() {
   return (
     <section aria-label={t('land.title')} className="flex flex-col gap-3">
       <header className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-semibold">{t('land.title')}</h3>
+        <SubHeading>{t('land.title')}</SubHeading>
         <Badge variant="outline">{t('money.estimated')}</Badge>
       </header>
       {area && <p className="text-xs text-muted-foreground">{area}</p>}

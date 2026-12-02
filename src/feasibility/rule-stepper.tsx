@@ -68,7 +68,7 @@ export function RuleStepper() {
     <div className="@container flex flex-col gap-2 border-t bg-background px-3 pt-3 pb-1.5" data-rule-step={layers.step} data-envelope-footprint={Math.round(footprint)}>
       <ToggleGroup
         type="single"
-        variant="outline"
+        variant="solid"
         size="sm"
         aria-label={t('step.label')}
         value={layers.step}
@@ -83,7 +83,7 @@ export function RuleStepper() {
               value={step}
               disabled={!available}
               title={available ? undefined : t('step.not-binding')}
-              className="w-full text-xs data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background"
+              className="w-full text-xs disabled:pointer-events-auto disabled:hover:bg-transparent disabled:hover:text-inherit"
             >
               {t(`step.${step}`)}
             </ToggleGroupItem>

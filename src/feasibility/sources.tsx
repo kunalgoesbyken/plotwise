@@ -5,6 +5,7 @@ import { isPlotLimitField } from '@/plot/plot'
 import { isSourceCite, type Cite } from '@/rules'
 import { t } from '@/text/messages'
 import { Disclosure } from '@/ui/disclosure'
+import { TextLink } from '@/ui/text-link'
 import { useFeasibility } from './feasibility-provider'
 import { citeKey } from './rule-layers'
 
@@ -31,15 +32,10 @@ function CiteItem({ cite }: { cite: Cite }) {
       {transcribed && <p className="w-fit rounded-sm bg-muted px-1.5 py-0.5 font-medium text-foreground">{t('source.transcribed')}</p>}
       <p className="text-muted-foreground">{t(transcribed ? 'source.location.transcribed' : 'source.location', { page: cite.page, line: cite.line })}</p>
       {source && (
-        <a
-          href={`${source.url}#page=${cite.page}`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 w-fit items-center gap-1 text-foreground underline decoration-foreground/25 underline-offset-3 transition-colors hover:decoration-foreground lg:min-h-0"
-        >
+        <TextLink href={`${source.url}#page=${cite.page}`} target="_blank" rel="noreferrer" className="w-fit gap-1 text-foreground">
           {t('source.open', { language: source.language })}
           <ArrowSquareOutIcon aria-hidden="true" className="size-3.5" />
-        </a>
+        </TextLink>
       )}
     </li>
   )

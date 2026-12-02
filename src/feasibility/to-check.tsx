@@ -40,7 +40,7 @@ export function ToCheck({ design, id }: { design: Design; id: string }) {
   return (
     <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-4 rounded-md outline-none focus-visible:animate-flash">
       <h3 id={`${id}-title`} className="flex items-center gap-2 text-sm font-medium">
-        <WarningCircleIcon aria-hidden="true" weight="fill" className="size-4 text-road" />
+        <WarningCircleIcon aria-hidden="true" weight="fill" className="size-4 text-warning" />
         {t('to-check.title', { count: items.length })}
       </h3>
       <ul className="divide-y">

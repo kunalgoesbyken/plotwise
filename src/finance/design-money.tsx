@@ -8,6 +8,7 @@ import { isParkingUnset } from '@/solve'
 import { formatQuantity } from '@/text/format'
 import { t } from '@/text/messages'
 import { Badge } from '@/ui/badge'
+import { SubHeading } from '@/ui/section'
 import type { CostSplit } from './estimate'
 import { firstCostRange, landValueText, parkingText, rangeText } from './figures'
 import { formatMoney } from './format-money'
@@ -65,7 +66,7 @@ export function DesignMoney() {
   return (
     <section aria-label={t('money.title')} className="flex flex-col gap-2">
       <header className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-semibold">{t('money.title')}</h3>
+        <SubHeading>{t('money.title')}</SubHeading>
         <Badge variant="outline">{t('money.estimated')}</Badge>
       </header>
       <dl className="divide-y">

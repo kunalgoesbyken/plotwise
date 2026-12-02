@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type
 import { t } from '@/text/messages'
 import { Button } from '@/ui/button'
 import { cn } from '@/ui/cn'
-import { Logo } from '@/ui/logo'
+import { Wordmark } from '@/ui/logo'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/tabs'
 import { BuildingTypePicker } from './building-type'
 import type { EditorAction, EditorState } from './editor-state'
@@ -86,12 +86,11 @@ function useStep(state: EditorState, onMove: () => void) {
   return [shownStep(chosen, state), setChosen] as const
 }
 
-function Wordmark() {
+function PanelTitle() {
   const region = useRegion()
   return (
     <div className="flex items-center gap-2.5">
-      <Logo className="size-6" />
-      <span className="text-lg leading-none font-semibold tracking-tight">{t('app.name')}</span>
+      <Wordmark />
       <span className="text-sm leading-none text-muted-foreground">{region.name}</span>
     </div>
   )
@@ -125,7 +124,7 @@ function Results({ summary, panels, tab, onTab, sceneId }: ResultsProps) {
   return (
     <>
       <BuildingTypePicker />
-      {summary && <div className={cn('sticky top-0 z-10 border-y bg-background px-(--pad) py-4', tab === VIEW_3D && 'max-xl:hidden')}>{summary}</div>}
+      {summary && <div className={cn('border-y bg-background px-(--pad) py-4 lg:sticky lg:top-0 lg:z-10', tab === VIEW_3D && 'max-xl:hidden')}>{summary}</div>}
       <Tabs value={tab} onValueChange={onTab} className="gap-4 px-(--pad) pt-4 pb-5">
         <TabsList variant="line" aria-label={t('tab.label')} className="w-full justify-start border-b">
           {panels.map((panel) => (
@@ -181,10 +180,10 @@ export function EditorShell({ summary, panels = [], view3d, overlay }: EditorSlo
           ref={panel}
           aria-label={t('shell.panel')}
           data-scene={sceneInPanel}
-          className="absolute inset-x-0 bottom-0 z-10 flex max-h-[min(36rem,64dvh)] flex-col max-lg:data-[scene=true]:max-h-[85dvh] rounded-t-2xl border-t bg-background pb-[env(safe-area-inset-bottom)] shadow-sheet [--pad:1rem] md:inset-x-auto md:bottom-3 md:left-3 md:w-sheet md:rounded-2xl md:border md:pb-0 md:shadow-xl lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-(--panel-w) lg:rounded-xl lg:[--pad:1.25rem]"
+          className="absolute inset-x-0 bottom-0 z-10 flex max-h-[min(36rem,64dvh)] flex-col max-lg:data-[scene=true]:max-h-[85dvh] rounded-t-2xl border-t bg-background pb-[env(safe-area-inset-bottom)] shadow-sheet md:inset-x-auto md:bottom-3 md:left-3 md:w-sheet md:rounded-2xl md:border md:pb-0 md:shadow-xl lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-(--panel-w) lg:rounded-xl"
         >
           <header className="hidden h-14 shrink-0 items-center border-b px-(--pad) lg:flex">
-            <Wordmark />
+            <PanelTitle />
           </header>
           <div className="flex shrink-0 items-center gap-1 px-2 pt-2 lg:px-(--pad) lg:pt-3">
             <Stepper step={step} state={state} onChoose={choose} />
@@ -193,11 +192,11 @@ export function EditorShell({ summary, panels = [], view3d, overlay }: EditorSlo
             </Button>
           </div>
           <HintBar />
-          <div ref={scroller} className={cn('thin-scroll min-h-0 flex-1 scroll-pt-40 overflow-y-auto overscroll-contain', !open && 'max-lg:hidden')}>
+          <div ref={scroller} className={cn('thin-scroll min-h-0 flex-1 overflow-y-auto lg:scroll-pt-40 overscroll-contain', !open && 'max-lg:hidden')}>
             {step === 'plot' && <PlotStep />}
             {step === 'roads' && (
               <>
-                {ready && summary && <div className="sticky top-0 z-10 border-b bg-background px-(--pad) py-3">{summary}</div>}
+                {ready && summary && <div className="border-b bg-background px-(--pad) py-3 lg:sticky lg:top-0 lg:z-10">{summary}</div>}
                 <Frontage />
                 <StationToggle />
                 <LimitsForm />
@@ -210,7 +209,7 @@ export function EditorShell({ summary, panels = [], view3d, overlay }: EditorSlo
               aria-label={t('section.view3d')}
               className={cn(
                 sceneInPanel ? 'max-xl:h-[50dvh]' : 'max-xl:hidden',
-                ready && view3d ? 'xl:fixed xl:bottom-3 xl:left-3 xl:h-[48vh] xl:w-[min(40rem,calc((100vw-var(--panel-w))*0.5))] xl:overflow-hidden xl:rounded-xl xl:border xl:bg-background xl:shadow-xl' : 'xl:hidden',
+                ready && view3d ? 'xl:fixed xl:bottom-3 xl:left-3 xl:h-[48vh] xl:w-[min(40rem,var(--stage-w))] xl:overflow-hidden xl:rounded-xl xl:border xl:bg-background xl:shadow-xl' : 'xl:hidden',
               )}
             >
               {ready && view3d}

@@ -63,8 +63,8 @@ const en = {
   'landing.nav.code': 'Source',
   'landing.open': 'Open the app',
   'landing.hero.title': 'See what a plot can hold before you buy it',
-  'landing.hero.lede': ({ city, elsewhere }: { city: string; elsewhere: string }) =>
-    `Draw a plot in ${city}. Plotwise reads the city plan and the building law for it, then shows the floor area you can build, up to three designs in 3D and a rough cost. Elsewhere it works from ${elsewhere}.`,
+  'landing.hero.lede': ({ city }: { city: string }) =>
+    `Draw a plot in ${city}. Plotwise reads the city plan and building law, then shows the floor area you can build, up to three designs in 3D and a rough cost.`,
   'landing.from.draftPack': ({ name, plan }: { name: string; plan: string }) => `a draft of ${name}’s rules read from ${plan}`,
   'landing.from.affectionPlan': ({ name }: Name) => `the limits on a ${name} plot’s affection plan`,
   'landing.from.custom': 'your own rules for a plot anywhere',
@@ -119,6 +119,7 @@ const en = {
   'landing.faq.region.q': ({ city }: { city: string }) => `Does it work outside ${city}?`,
   'landing.faq.region.a': ({ city, elsewhere }: { city: string; elsewhere: string }) =>
     `Yes. Plotwise also works from ${elsewhere}. It draws the envelope and the designs from them, shows areas and prices in the region’s units, and marks every result outside ${city} unverified. A draft is cited line by line like ${city}’s rules but leaves later amendments out, and limits you enter are only as good as the document they come from. Only ${city}’s rules are verified.`,
+  'landing.close.title': 'Check a plot of your own.',
   'landing.footer.data': 'Map data © OpenStreetMap contributors. Rules from the published city plan and building law.',
 
   'verb.click': 'Click',
@@ -226,7 +227,7 @@ const en = {
   'hint.label.corner': ({ name }: { name: string }) => `Corner ${name}`,
   'hint.label.outline': 'Plot',
   'hint.label.frontage': 'Roads',
-  'hint.label.ready': 'Done',
+  'hint.label.ready': 'Edit',
   'hint.corner': 'Drag to move it, or delete it.',
   'hint.start': ({ verb }: Verb) => `${verb} the map at each corner of your plot.`,
   'hint.place': ({ verb }: Verb) => `${verb} the next corner.`,

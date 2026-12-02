@@ -56,7 +56,7 @@ function Clip({ clip, poster, label }: { clip: keyof typeof CLIPS; poster: strin
         <source src={CLIPS[clip].webm} type="video/webm; codecs=vp9" />
         <source src={CLIPS[clip].mp4} type="video/mp4" />
       </video>
-      <Button variant="outline" size="icon" aria-label={t(playing ? 'landing.demo.pause' : 'landing.demo.play')} onClick={toggle} className="absolute right-3 bottom-3 shadow-sm">
+      <Button variant="outline" size="icon" aria-label={t(playing ? 'landing.demo.pause' : 'landing.demo.play')} onClick={toggle} className="absolute top-3 left-3 shadow-sm sm:right-3 sm:left-auto">
         {playing ? <PauseIcon aria-hidden="true" weight="fill" /> : <PlayIcon aria-hidden="true" weight="fill" />}
       </Button>
     </>

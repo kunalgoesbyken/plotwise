@@ -4,12 +4,13 @@ import { formatDate } from '@/text/format'
 import { t } from '@/text/messages'
 import { Badge } from '@/ui/badge'
 import { Button } from '@/ui/button'
+import { TextLink } from '@/ui/text-link'
 import type { ZoneCheck, ZoneNote } from './cross-check'
 import type { Link } from './sources'
 import type { ZonePart, ZoneVerdict } from './verdict'
 import { useZoneGate } from './zone-gate'
 
-type Presentation = { readonly badge: string; readonly variant: 'default' | 'destructive' | 'secondary'; readonly text: string }
+type Presentation = { readonly badge: string; readonly variant: 'outline' | 'destructive' | 'secondary'; readonly text: string }
 
 const partName = (zone: string | null) => zone ?? t('zone.part.unnamed')
 
@@ -19,7 +20,7 @@ const formatParts = (parts: readonly ZonePart[]) =>
 function presentationOf(verdict: ZoneVerdict, confirmedZone: string | null): Presentation {
   switch (verdict.status) {
     case 'inside':
-      return { badge: t('zone.badge.covered'), variant: 'default', text: t('zone.inside', { zone: verdict.zone }) }
+      return { badge: t('zone.badge.covered'), variant: 'outline', text: t('zone.inside', { zone: verdict.zone }) }
     case 'outside':
       return {
         badge: t('zone.badge.not-covered'),
@@ -43,9 +44,9 @@ function PlanLink({ plan }: { plan: Link }) {
   return (
     <>
       {' '}
-      <a href={plan.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline decoration-foreground/25 underline-offset-3 transition-colors hover:decoration-foreground lg:min-h-0">
+      <TextLink href={plan.url} target="_blank" rel="noreferrer">
         {t('zone.confirm', { plan: plan.name })}
-      </a>
+      </TextLink>
     </>
   )
 }

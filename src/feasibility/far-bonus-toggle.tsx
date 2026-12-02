@@ -18,7 +18,7 @@ export function FarBonusToggle() {
       <SwitchRow checked={farBonus} onCheckedChange={setFarBonus}>
         {t('far-bonus.label', { area: formatQuantity(extraGfaSqm, areaUnit), ratio: areaTerms.ratio })}
       </SwitchRow>
-      <p className="text-xs leading-relaxed text-muted-foreground">{t('far-bonus.needs', { measures: formatList(needed) })}</p>
+      <p className="pl-12 text-xs leading-relaxed text-muted-foreground">{t('far-bonus.needs', { measures: formatList(needed) })}</p>
     </div>
   )
 }

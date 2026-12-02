@@ -22,8 +22,8 @@ export function ResultsSummary({ children }: { children?: ReactNode }) {
   const { gfaSqm } = design.metrics
   return (
     <section aria-label={t('summary.label')}>
-      <div className="flex items-start justify-between gap-2">
-        <p className="pt-1 text-xs text-muted-foreground">{t('summary.buildable')}</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">{t('summary.buildable')}</p>
         <ShareActions />
       </div>
       <p aria-live="polite" aria-atomic="true" className="flex flex-wrap items-baseline gap-x-2">

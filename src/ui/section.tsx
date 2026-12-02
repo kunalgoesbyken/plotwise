@@ -24,6 +24,10 @@ export function PanelSection({ title, aside, description, className, children }:
   )
 }
 
+export function SubHeading({ className, children }: { readonly className?: string; readonly children: ReactNode }) {
+  return <h3 className={cn('text-sm font-semibold', className)}>{children}</h3>
+}
+
 export function Placeholder({ children }: { readonly children: ReactNode }) {
   return <p className="rounded-lg border border-dashed px-4 py-3 text-sm leading-relaxed text-muted-foreground">{children}</p>
 }

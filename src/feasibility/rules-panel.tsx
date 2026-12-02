@@ -25,7 +25,7 @@ const percent = (share: number) => formatQuantity(share, 'percent')
 function Caution({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <div role="note" className="flex gap-2 text-xs leading-relaxed">
-      <WarningCircleIcon aria-hidden="true" weight="fill" className="mt-0.5 size-3.5 shrink-0 text-road" />
+      <WarningCircleIcon aria-hidden="true" weight="fill" className="mt-0.5 size-3.5 shrink-0 text-warning" />
       <div className="min-w-0">
         {title && <p className="font-medium text-foreground">{title}</p>}
         <div className="text-muted-foreground">{children}</div>

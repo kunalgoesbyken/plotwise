@@ -21,9 +21,9 @@ export function FailureNotice({ failure }: { failure: Failure }) {
   return (
     <div role="alert">
       <Button
-        variant="outline"
+        variant="outline-destructive"
         onClick={() => choose('roads')}
-        className="h-auto w-full justify-between border-destructive/40 bg-destructive/5 py-3 text-left leading-snug font-normal whitespace-normal text-destructive hover:bg-destructive/10 hover:text-destructive lg:h-auto"
+        className="h-auto w-full justify-between border-destructive/40 bg-destructive/5 py-3 text-left leading-snug font-normal whitespace-normal hover:bg-destructive/10 lg:h-auto"
       >
         {text}
         <CaretRightIcon aria-hidden="true" weight="bold" />

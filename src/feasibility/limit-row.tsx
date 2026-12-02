@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Cite } from '@/rules'
+import { SubHeading } from '@/ui/section'
 import { Sources } from './sources'
 
 type LimitRowProps = {
@@ -27,7 +28,7 @@ type RuleSectionProps = { readonly title: string; readonly intro?: string; reado
 export function RuleSection({ title, intro, children }: RuleSectionProps) {
   return (
     <section aria-label={title} className="mt-6 first:mt-0">
-      <h3 className="border-b border-border pb-1.5 text-sm font-semibold">{title}</h3>
+      <SubHeading className="border-b border-border pb-1.5">{title}</SubHeading>
       {intro && <p className="mt-2 max-w-prose text-xs leading-relaxed text-muted-foreground">{intro}</p>}
       {children}
     </section>

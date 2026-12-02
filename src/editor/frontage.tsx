@@ -135,7 +135,7 @@ function EdgeRow({ index, edge, count, selected, noteId, widens, dispatch }: Edg
         <span className="text-sm text-muted-foreground">{t('frontage.boundary')}</span>
       )}
       {edge.road ? (
-        <Button variant="ghost" className="w-full" aria-label={t('frontage.remove-label', { edge: name })} onClick={() => dispatch({ type: 'unmark-road', edge: index })}>
+        <Button variant="outline" className="w-full" aria-label={t('frontage.remove-label', { edge: name })} onClick={() => dispatch({ type: 'unmark-road', edge: index })}>
           {t('frontage.remove')}
         </Button>
       ) : (

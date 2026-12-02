@@ -120,9 +120,9 @@ function AreaUnitToggle({ value, onChange }: { value: AreaUnit; onChange: (unit:
   return (
     <div className="flex items-center justify-between gap-3 pb-2">
       <span className="text-sm">{t('limits.area-unit')}</span>
-      <ToggleGroup type="single" variant="outline" size="sm" aria-label={t('limits.area-unit')} value={value} onValueChange={(unit) => isAreaUnit(unit) && onChange(unit)}>
+      <ToggleGroup type="single" variant="solid" size="sm" aria-label={t('limits.area-unit')} value={value} onValueChange={(unit) => isAreaUnit(unit) && onChange(unit)}>
         {AREA_UNITS.map((unit) => (
-          <ToggleGroupItem key={unit} value={unit} className="px-3 data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background">
+          <ToggleGroupItem key={unit} value={unit} className="px-3">
             {t(`area-unit.${unit}`)}
           </ToggleGroupItem>
         ))}

@@ -22,7 +22,7 @@ export function VerificationNote({ solution, detailed = false, className }: Veri
   const { label, detail } = labels(region)
   return (
     <div role="note" data-verification={region.rules === 'draftPack' ? 'draft' : 'unverified'} className={cn('flex gap-2 text-xs leading-relaxed', className)}>
-      <WarningCircleIcon aria-hidden="true" weight="fill" className="mt-0.5 size-3.5 shrink-0 text-road" />
+      <WarningCircleIcon aria-hidden="true" weight="fill" className="mt-0.5 size-3.5 shrink-0 text-warning" />
       <p>
         <strong className="font-semibold text-foreground">{label}</strong>
         {detailed && <span className="text-muted-foreground"> {detail}</span>}

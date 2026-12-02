@@ -1,5 +1,6 @@
 'use client'
 
+import { CheckCircleIcon, WarningCircleIcon, XCircleIcon } from '@phosphor-icons/react'
 import { useId, type ReactNode } from 'react'
 import { rank, type Design, type Standing } from '@/designs'
 import { useRegion } from '@/editor/plot-store'
@@ -16,6 +17,7 @@ import { useFeasibility } from './feasibility-provider'
 import { WhenReady } from './ready'
 import { Sources } from './sources'
 import { standingLine } from './standing-text'
+import { STATUS_TONE } from './status-tone'
 import { Tally } from './tally'
 import { ToCheck } from './to-check'
 import { checkLabel } from './check-label'
@@ -23,11 +25,7 @@ import { LowRiseNote } from './low-rise-note'
 import { VerificationNote } from './verification-note'
 import { yieldFigure } from './yield-figure'
 
-const STATUS_TONE: Readonly<Record<CheckStatus, string>> = {
-  pass: 'text-muted-foreground',
-  fail: 'text-destructive',
-  manual: 'text-road-foreground',
-}
+const STATUS_ICON = { pass: CheckCircleIcon, fail: XCircleIcon, manual: WarningCircleIcon } as const satisfies Record<CheckStatus, unknown>
 
 export type Row = { readonly label: string; readonly cell: (design: Design) => ReactNode }
 
@@ -52,9 +50,13 @@ function rowsFor([first]: readonly Design[], solution: Solution, { areaUnit: are
 function CheckItem({ row }: { row: CheckRow }) {
   const { areaTerms } = useRegion()
   const failed = row.status === 'fail'
+  const Icon = STATUS_ICON[row.status]
   return (
     <li className="flex gap-3 py-2.5">
-      <span className={cn('w-10 shrink-0 pt-px text-xs font-semibold', STATUS_TONE[row.status])}>{t(`status.${row.status}`)}</span>
+      <span className={cn('flex w-14 shrink-0 items-center gap-1 self-start pt-px text-xs font-semibold', STATUS_TONE[row.status])}>
+        <Icon aria-hidden="true" weight="fill" className="size-3.5 shrink-0" />
+        {t(`status.${row.status}`)}
+      </span>
       <div className="min-w-0 flex-1">
         <p className={cn('text-sm leading-snug', failed && 'font-medium text-destructive')}>{checkLabel(row.id, areaTerms)}</p>
         <p className={cn('mt-0.5 text-xs', failed ? 'text-destructive' : 'text-muted-foreground')}>{row.reading ?? t('check.manual')}</p>

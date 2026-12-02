@@ -6,6 +6,7 @@ import { t } from '@/text/messages'
 import { Badge } from '@/ui/badge'
 import { Button } from '@/ui/button'
 import { Disclosure } from '@/ui/disclosure'
+import { SubHeading } from '@/ui/section'
 import { rateLabel, scalarLabel } from './figures'
 import { ParameterInput } from './parameter-input'
 import { SCALARS, type Parameter, type ScalarId } from './parameters'
@@ -54,7 +55,7 @@ function ScalarRow({ finance, id }: { finance: Finance; id: ScalarId }) {
 function Group({ title, children }: { readonly title: string; readonly children: ReactNode }) {
   return (
     <section aria-label={title}>
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <SubHeading>{title}</SubHeading>
       <ul className="divide-y">{children}</ul>
     </section>
   )
